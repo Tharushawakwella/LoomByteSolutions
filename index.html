@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoomByte Solutions | Web Development & Custom Business Systems</title>
+  <meta name="description" content="Websites & custom software for your business. Bringing your ideas to life with smart digital solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- Background Wave Canvas -->
+  <canvas id="waveCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="LoomByte Solutions Home">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- L shape -->
+          <path d="M12 12H22V42H40V52H12V12Z" fill="#fdfdff" />
+          <!-- B shape -->
+          <path d="M26 12H42C48.6274 12 54 17.3726 54 24C54 27.6 52.4 30.8 49.8 33C53 35.2 55 38.9 55 43C55 49.6274 49.6274 55 43 55H26V12ZM36 21V29H41.5C43.9853 29 46 26.9853 46 24.5C46 22.0147 43.9853 20 41.5 20H36V21ZM36 37V46H42.5C45.2614 46 47.5 43.7614 47.5 41C47.5 38.2386 45.2614 36 42.5 36H36V37Z" fill="#8a8ea0" />
+        </svg>
+        <span class="brand-name">LoomByte <span>Solutions</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Minimalist Centered) -->
+    <section class="hero hero-minimal" id="home">
+      <div class="hero-line hero-line-tr" aria-hidden="true"></div>
+      <div class="hero-line hero-line-bl" aria-hidden="true"></div>
+
+      <div class="container hero-minimal-inner reveal">
+        <p class="hero-index" aria-hidden="true">0 1 2 3 4 5 6 7 8 9</p>
+
+        <h1 class="hero-minimal-title">LOOMBYTE</h1>
+        <p class="hero-minimal-sub">web &amp; custom systems</p>
+
+        <div class="hero-minimal-actions">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+
+        <p class="hero-micro-footer">
+          WEBSITES &bull; CUSTOM SOFTWARE &bull; SMART DIGITAL SOLUTIONS
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What We Do</span>
+          <h2>Digital Solutions Built for <span class="gradient-text">Growth</span></h2>
+          <p>From sleek company websites to full-scale internal business software, we craft tools that simplify your operations.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+            <h3>Custom Websites</h3>
+            <p>Responsive, SEO-friendly, and fast-loading websites designed to represent your brand and convert visitors into customers.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+            <h3>Business Systems (ERP/CRM)</h3>
+            <p>Tailored inventory, billing, HR, and customer management systems built around your exact workflow.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+            <h3>E-Commerce Platforms</h3>
+            <p>Modern online stores with smooth checkout flows, product management, and payment gateway integrations.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <h3>UI/UX Design</h3>
+            <p>Clean, intuitive interfaces that make complex business tools easy and enjoyable for your team and clients.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <h3>API &amp; Cloud Integration</h3>
+            <p>Connect your existing tools, automate repetitive tasks, and deploy reliably on modern cloud infrastructure.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <h3>Maintenance &amp; Support</h3>
+            <p>Ongoing updates, performance monitoring, and dedicated technical support so your systems never slow down.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">How We Work</span>
+          <h2>From Idea to <span class="gradient-text">Launch</span></h2>
+          <p>A transparent, structured process that keeps you in control at every stage.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <div class="step-number">01</div>
+            <h3>Discovery &amp; Planning</h3>
+            <p>We listen to your goals, analyze your business workflow, and map out the exact features you need.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">02</div>
+            <h3>UI/UX Prototyping</h3>
+            <p>We design clean, interactive mockups so you can see and feel the product before development begins.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">03</div>
+            <h3>Development &amp; Testing</h3>
+            <p>Our engineers build your website or system with clean code, rigorous testing, and responsive layouts.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">04</div>
+            <h3>Launch &amp; Support</h3>
+            <p>We deploy your solution smoothly, train your team, and provide ongoing support as you grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Our Work</span>
+          <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p>Explore examples of websites and custom business systems we can build for you.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Websites</button>
+          <button class="filter-btn" data-filter="system" role="tab" aria-selected="false">Business Systems</button>
+          <button class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project-card reveal" data-category="system">
+            <div class="project-thumb">
+              <img src="assets/project-1.jpg" alt="SmartPOS &amp; Inventory Suite" loading="lazy" />
+              <span class="project-tag">Business System</span>
+            </div>
+            <div class="project-info">
+              <h3>SmartPOS &amp; Inventory Suite</h3>
+              <p>Real-time stock tracking, multi-branch billing, and automated daily sales reports.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb">
+              <img src="assets/project-2.jpg" alt="NovaFin Advisory Portal" loading="lazy" />
+              <span class="project-tag">Corporate Web</span>
+            </div>
+            <div class="project-info">
+              <h3>NovaFin Advisory Portal</h3>
+              <p>High-converting corporate website with client booking and interactive calculators.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb">
+              <img src="assets/project-3.jpg" alt="Enterprise Digital Presence" loading="lazy" />
+              <span class="project-tag">Web Platform</span>
+            </div>
+            <div class="project-info">
+              <h3>Enterprise Digital Presence</h3>
+              <p>Multi-page corporate platform with service showcases, team profiles, and lead capture.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ecommerce">
+            <div class="project-thumb">
+              <img src="assets/project-4.jpg" alt="Responsive Multi-Device Store" loading="lazy" />
+              <span class="project-tag">E-Commerce</span>
+            </div>
+            <div class="project-info">
+              <h3>Responsive Multi-Device Store</h3>
+              <p>Seamless shopping experience across desktop, tablet, and mobile with instant search.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag">Get In Touch</span>
+          <h2>Ready to Build Something <span class="gradient-text">Great?</span></h2>
+          <p>Tell us about your project or business idea. We'll get back to you with a clear plan and timeline.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div>
+                <strong>Message Us</strong>
+                <span>Fast response on Facebook &amp; Email</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+              <div>
+                <strong>Email</strong>
+                <span>tharushawakwella@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <strong>Location</strong>
+                <span>Remote &amp; Worldwide</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Kasun Perera" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="Custom Website">Custom Website</option>
+              <option value="Custom Business System">Custom Business System (ERP/POS/CRM)</option>
+              <option value="E-Commerce Store">E-Commerce Store</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us briefly about what you want to build..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-name">LoomByte <span>Solutions</span></span>
+        <p>Web Development &amp; Custom Business Systems.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> LoomByte Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/94721325282"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp (0721325282)"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
