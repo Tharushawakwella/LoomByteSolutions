@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website &amp; Software Packages | LoomByte Solutions</title>
+  <meta name="description" content="Explore LoomByte Solutions website, tourism, online store, and custom business system packages with clear scope and pricing in Sri Lankan Rupees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <canvas id="waveCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html#home" class="brand" aria-label="LoomByte Solutions Home">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 12H22V42H40V52H12V12Z" fill="#fdfdff" />
+          <path d="M26 12H42C48.6274 12 54 17.3726 54 24C54 27.6 52.4 30.8 49.8 33C53 35.2 55 38.9 55 43C55 49.6274 49.6274 55 43 55H26V12ZM36 21V29H41.5C43.9853 29 46 26.9853 46 24.5C46 22.0147 43.9853 20 41.5 20H36V21ZM36 37V46H42.5C45.2614 46 47.5 43.7614 47.5 41C47.5 38.2386 45.2614 36 42.5 36H36V37Z" fill="#8a8ea0" />
+        </svg>
+        <span class="brand-name">LoomByte <span>Solutions</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#services">Services</a>
+        <a href="packages.html" aria-current="page">Packages</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="packages-hero">
+      <div class="container packages-hero-content reveal">
+        <span class="section-tag">Clear scope. Straightforward pricing.</span>
+        <h1>Packages for your <span class="gradient-text">next step</span></h1>
+        <p>Practical website and software packages for Sri Lankan businesses. Every project is scoped clearly before work begins.</p>
+        <a href="index.html#contact" class="btn btn-primary">Discuss Your Project</a>
+        <p class="packages-note">All prices are suggested starting prices in Sri Lankan Rupees (LKR). Your final quotation will confirm the agreed features and costs.</p>
+      </div>
+    </section>
+
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Choose your package</span>
+          <h2>Solutions built around <span class="gradient-text">your business</span></h2>
+          <p>Package limits describe what we initially build and enter for you. Where an admin panel is included, you can add and manage content after handover.</p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="package-card reveal">
+            <div class="package-card-top">
+              <span class="package-label">For a focused online presence</span>
+              <h3>Starter Website</h3>
+              <p class="package-price">Rs. 30,000</p>
+            </div>
+            <p>A polished, single-page website that introduces your business and makes it easy for customers to get in touch.</p>
+            <ul>
+              <li>One scrolling page with up to 6 sections</li>
+              <li>Services and gallery</li>
+              <li>Contact form and WhatsApp button</li>
+              <li>Map link</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline package-cta">Ask about Starter</a>
+          </article>
+
+          <article class="package-card reveal">
+            <div class="package-card-top">
+              <span class="package-label">For growing businesses</span>
+              <h3>Business Website</h3>
+              <p class="package-price">Rs. 55,000</p>
+            </div>
+            <p>A multi-page business website with a simple admin panel for updating your text and images.</p>
+            <ul>
+              <li>Up to 5 pages</li>
+              <li>Services and gallery</li>
+              <li>Contact form and WhatsApp button</li>
+              <li>Simple content admin panel</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline package-cta">Ask about Business</a>
+          </article>
+
+          <article class="package-card package-featured reveal">
+            <div class="package-card-top">
+              <span class="package-label">For tours and experiences</span>
+              <h3>Tourism &amp; Safari Website</h3>
+              <p class="package-price">Rs. 75,000</p>
+            </div>
+            <p>Showcase your tours and collect booking requests. Your team checks availability and confirms each request.</p>
+            <ul>
+              <li>Up to 6 main pages</li>
+              <li>Initial setup of up to 10 tour packages</li>
+              <li>Gallery and booking request form for date and group size</li>
+              <li>Admin panel to view packages and enquiries</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-primary package-cta">Ask about Tourism</a>
+          </article>
+
+          <article class="package-card reveal">
+            <div class="package-card-top">
+              <span class="package-label">For selling online</span>
+              <h3>Online Store</h3>
+              <p class="package-price">Rs. 110,000</p>
+            </div>
+            <p>A practical online shop with product, stock, and order management for your team.</p>
+            <ul>
+              <li>Initial setup of up to 30 products and categories</li>
+              <li>Shopping cart and checkout</li>
+              <li>Cash on delivery or bank transfer</li>
+              <li>Pickup and delivery options</li>
+              <li>Stock and order management</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline package-cta">Ask about Online Store</a>
+          </article>
+
+          <article class="package-card reveal">
+            <div class="package-card-top">
+              <span class="package-label">For managing safari operations</span>
+              <h3>Safari Booking Pro</h3>
+              <p class="package-price">Rs. 180,000 <span>starting from</span></p>
+            </div>
+            <p>A more advanced tourism system that manages availability and allocations—not just incoming booking requests.</p>
+            <ul>
+              <li>Tourism website features</li>
+              <li>Booking calendar and jeep availability</li>
+              <li>Driver assignment and duplicate-booking prevention</li>
+              <li>Advance and balance payment records</li>
+              <li>Admin/staff access and basic reports</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline package-cta">Discuss Safari Pro</a>
+          </article>
+
+          <article class="package-card package-custom reveal">
+            <div class="package-card-top">
+              <span class="package-label">Designed around your workflow</span>
+              <h3>Custom Business System</h3>
+              <p class="package-price">Custom quotation</p>
+            </div>
+            <p>Purpose-built systems for workflows such as hostels, inventory, fee management, and appointments.</p>
+            <ul>
+              <li>Quotation based on screens and workflows</li>
+              <li>User roles and permissions</li>
+              <li>Reports and required integrations</li>
+              <li>Scope agreed before development</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline package-cta">Request a Quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt packages-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Included with every package</span>
+          <h2>Built to work, with <span class="gradient-text">clear expectations</span></h2>
+        </div>
+        <div class="included-grid">
+          <article class="included-card reveal">
+            <h3>Responsive and ready</h3>
+            <p>Mobile, tablet, and desktop-friendly design, one language, and basic SEO setup for page titles, descriptions, and headings.</p>
+          </article>
+          <article class="included-card reveal">
+            <h3>Your content, included</h3>
+            <p>We add the text, logo, and photos you provide. Two design revision rounds are included; send one consolidated list of changes per round.</p>
+          </article>
+          <article class="included-card reveal">
+            <h3>Launch and guidance</h3>
+            <p>Launch is included. Packages with an admin panel also include one hour of training.</p>
+          </article>
+          <article class="included-card reveal">
+            <h3>12 months of technical support</h3>
+            <p>From handover, support covers bug fixes for the features we developed and technical guidance on using them. We aim to send an initial response within 2 business days; resolution time depends on the issue.</p>
+          </article>
+        </div>
+        <p class="support-note">New features, redesigns, and content updates are quoted separately. Support covers only the agreed features delivered in your project.</p>
+      </div>
+    </section>
+
+    <section class="section packages-section">
+      <div class="container package-details-grid">
+        <div class="package-detail-panel reveal">
+          <span class="section-tag">Optional extras</span>
+          <h2>Know what may cost <span class="gradient-text">extra</span></h2>
+          <ul class="price-list">
+            <li><span>Additional standard content page</span><strong>From Rs. 4,000</strong></li>
+            <li><span>Initial setup of 10 additional products</span><strong>Rs. 3,000</strong></li>
+            <li><span>Additional language (translation supplied by client)</span><strong>From Rs. 15,000</strong></li>
+            <li><span>Standard payment gateway integration (after provider approval)</span><strong>From Rs. 20,000</strong></li>
+            <li><span>Domain and hosting</span><strong>Provider rates; annual renewal applies</strong></li>
+            <li><span>Paid plugins, email/SMS, and payment-provider fees</span><strong>According to provider rates</strong></li>
+            <li><span>3D animation and custom integrations</span><strong>Quoted by scope</strong></li>
+          </ul>
+          <p class="detail-note">Product limits refer to the number we initially enter for you. You can add more products yourself through the admin panel.</p>
+        </div>
+
+        <div class="package-detail-panel payment-panel reveal">
+          <span class="section-tag">Payment milestones</span>
+          <h2>Simple, staged <span class="gradient-text">payments</span></h2>
+          <ol class="payment-steps">
+            <li><span>40%</span><div><strong>Project start</strong><p>Due before work begins.</p></div></li>
+            <li><span>40%</span><div><strong>Working demo approved</strong><p>Due after you review and accept the working demo.</p></div></li>
+            <li><span>20%</span><div><strong>Final handover</strong><p>Due at final delivery and handover.</p></div></li>
+          </ol>
+          <p class="detail-note">We use reusable layouts and established CMS or e-commerce features where appropriate. A fully custom backend, specialist 3D animation, or integrations with other systems may need a separate estimate. Final pricing is reviewed against project hours, costs, and support requirements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="packages-contact">
+      <div class="container packages-contact-inner reveal">
+        <div>
+          <span class="section-tag">Have a different requirement?</span>
+          <h2>Let's scope it <span class="gradient-text">together.</span></h2>
+          <p>Tell us what you need, and we'll prepare a clear quotation around the agreed features.</p>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary">Get a Custom Quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="index.html#home" class="brand-name">LoomByte <span>Solutions</span></a>
+        <p>Web Development &amp; Custom Business Systems.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#services">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> LoomByte Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/94721325282"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp (0721325282)"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
