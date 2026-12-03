@@ -713,6 +713,94 @@ a {
   font-size: 0.92rem;
 }
 
+/* Facebook feed */
+.social-feed-section {
+  background: #f3f4f8;
+  border-top: 1px solid rgba(11, 11, 16, 0.06);
+}
+
+.facebook-feed {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 16, 0.1);
+  box-shadow: 0 12px 32px rgba(11, 11, 16, 0.08);
+}
+
+.facebook-banner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 16, 0.92) 0%, rgba(11, 11, 16, 0.76) 48%, rgba(11, 11, 16, 0.18) 100%),
+    url('assets/loombyte-cover.png') center / cover no-repeat;
+  color: #fdfdff;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.facebook-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(11, 11, 16, 0.18);
+}
+
+.facebook-banner-copy {
+  max-width: 430px;
+  padding: 42px;
+}
+
+.facebook-banner-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facebook-banner h3 {
+  color: #ffffff;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 10px;
+}
+
+.facebook-banner p {
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 20px;
+}
+
+.facebook-banner-action {
+  display: inline-flex;
+  gap: 8px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.facebook-feed iframe {
+  width: 100%;
+  max-width: 500px;
+  height: 620px;
+  display: block;
+}
+
+.facebook-feed-link {
+  border-color: rgba(11, 11, 16, 0.18);
+  color: #0b0b10;
+}
+
 /* Contact */
 .contact-grid {
   display: grid;
@@ -954,6 +1042,20 @@ a {
 }
 
 @media (max-width: 680px) {
+  .facebook-feed {
+    padding: 12px;
+  }
+
+  .facebook-banner {
+    min-height: 300px;
+    background-position: 62% center;
+  }
+
+  .facebook-banner-copy {
+    max-width: 85%;
+    padding: 28px 24px;
+  }
+
   .hamburger {
     display: flex;
   }
