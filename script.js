@@ -15,85 +15,26 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const lines = width < 680 ? 9 : 14;
+    const lines = 12;
 
-    function drawSide(side) {
-      for (let i = 0; i < lines; i++) {
-        const spread = i * (width < 680 ? 4 : 7);
-        const drift = Math.sin(time * 0.9 + i * 0.16) * (width < 680 ? 3 : 6);
-        const nodeX = width * 0.16;
-        const nodeY = height * (0.34 + i * 0.012);
-
-        ctx.beginPath();
-        if (side === 'left') {
-          ctx.moveTo(-20 - spread * 0.2, -20 + spread);
-          ctx.bezierCurveTo(
-            width * 0.05 + drift,
-            height * 0.08 + spread * 0.22,
-            nodeX - 8 - spread * 0.08,
-            height * 0.25 + spread * 0.32,
-            nodeX + drift,
-            nodeY
-          );
-          ctx.bezierCurveTo(
-            nodeX - 14 - drift,
-            height * 0.48 + spread * 0.08,
-            width * 0.02,
-            height * 0.78 + spread * 0.26,
-            -20 - spread * 0.25,
-            height + 30 + spread * 0.35
-          );
-        } else {
-          ctx.moveTo(width + 20 + spread * 0.2, -20 + spread);
-          ctx.bezierCurveTo(
-            width * 0.95 - drift,
-            height * 0.08 + spread * 0.22,
-            width - nodeX + 8 + spread * 0.08,
-            height * 0.25 + spread * 0.32,
-            width - nodeX - drift,
-            nodeY
-          );
-          ctx.bezierCurveTo(
-            width - nodeX + 14 + drift,
-            height * 0.48 + spread * 0.08,
-            width * 0.98,
-            height * 0.78 + spread * 0.26,
-            width + 20 + spread * 0.25,
-            height + 30 + spread * 0.35
-          );
-        }
-
-        const opacity = 0.16 + i * 0.012;
-        ctx.strokeStyle = i % 3 === 0
-          ? `rgba(255, 255, 255, ${opacity})`
-          : `rgba(138, 142, 160, ${opacity * 0.78})`;
-        ctx.lineWidth = i === 0 ? 0.8 : 0.55;
-        ctx.stroke();
-      }
-    }
-
-    drawSide('left');
-    drawSide('right');
-
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < lines; i++) {
       ctx.beginPath();
-      const phase = time * 0.8 + i * 0.42;
-      const yBase = height * (0.38 + i * 0.018);
-      const amplitude = 18 + i * 2;
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, 'rgba(253, 253, 255, 0.14)');
+      grad.addColorStop(0.5, 'rgba(138, 142, 160, 0.12)');
+      grad.addColorStop(1, 'rgba(51, 53, 67, 0.25)');
 
-      for (let x = -20; x <= width + 20; x += 20) {
-        const envelope = Math.sin((x / width) * Math.PI);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.2;
+
+      for (let x = 0; x <= width; x += 24) {
         const y =
-          yBase +
-          Math.sin(x * 0.008 + phase) * amplitude * envelope +
-          Math.cos(x * 0.003 - phase * 0.7) * 8;
-
-        if (x === -20) ctx.moveTo(x, y);
+          height * 0.5 +
+          Math.sin(x * 0.0025 + time + i * 0.22) * (90 + i * 8) +
+          Math.cos(x * 0.0012 - time * 0.6) * 40;
+        if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-
-      ctx.strokeStyle = `rgba(190, 198, 220, ${0.025 + i * 0.004})`;
-      ctx.lineWidth = 0.7;
       ctx.stroke();
     }
 
