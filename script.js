@@ -133,21 +133,25 @@ if (contactForm && formStatus) {
         body: JSON.stringify({
           name,
           email,
+          _replyto: email,
           service,
           message,
           _subject: `New LoomByte Inquiry: ${service} from ${name}`,
         }),
       });
 
-      if (response.ok) {
-        formStatus.textContent = `Thanks ${name}! Your message has been sent.`;
-        formStatus.className = 'form-status success';
-        contactForm.reset();
-      } else {
-        throw new Error('Failed to send');
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || `Form service returned HTTP ${response.status}.`);
       }
-    } catch {
-      formStatus.textContent = 'Could not send message. Please try again or message us on WhatsApp.';
+
+      formStatus.textContent = `Thanks ${name}! Your message has been sent.`;
+      formStatus.className = 'form-status success';
+      contactForm.reset();
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      const reason = error instanceof Error ? ` ${error.message}` : '';
+      formStatus.textContent = `Could not send message.${reason} Please try again or message us on WhatsApp.`;
       formStatus.className = 'form-status error';
     } finally {
       if (submitBtn) submitBtn.disabled = false;
