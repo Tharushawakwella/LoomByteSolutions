@@ -100,7 +100,7 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 
-// Contact form submission to tharushawakwella@gmail.com via FormSubmit
+// Contact form submission to tharushawakwella@loombytesolutions.com via FormSubmit
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
@@ -124,7 +124,7 @@ if (contactForm && formStatus) {
     formStatus.className = 'form-status';
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/tharushawakwella@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/tharushawakwella@loombytesolutions.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
