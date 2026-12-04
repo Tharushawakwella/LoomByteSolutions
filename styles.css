@@ -564,8 +564,7 @@ a {
 
 /* Process */
 #process {
-  background: linear-gradient(rgba(11, 11, 16, 0.72), rgba(11, 11, 16, 0.72)),
-    url('assets/process-bg.png') center / 145% no-repeat;
+  background: #0b0b10;
   color: #fdfdff;
 }
 
@@ -1017,26 +1016,7 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  #process {
-  background: linear-gradient(rgba(11, 11, 16, 0.72), rgba(11, 11, 16, 0.72)),
-    url('assets/process-bg.png') center / 145% no-repeat;
-  color: #fdfdff;
-}
-
-#process .section-header h2,
-#process .section-header p,
-#process .section-tag {
-  color: #fdfdff;
-}
-
-#process .gradient-text {
-  background: linear-gradient(135deg, #fdfdff 0%, #8a8ea0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.process-grid {
+  .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
