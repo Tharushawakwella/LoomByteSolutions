@@ -712,6 +712,15 @@ a {
   font-size: 0.92rem;
 }
 
+.project-visit-link {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Facebook feed */
 .social-feed-section {
   background: #f3f4f8;
