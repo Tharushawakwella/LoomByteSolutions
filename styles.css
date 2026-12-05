@@ -1102,11 +1102,12 @@ a {
   }
 
   .commercial-ad-viewport {
-    aspect-ratio: 3.2 / 1;
+    aspect-ratio: 9.08 / 1;
   }
 
   .commercial-ad-slide img {
     object-position: center;
+    object-fit: contain;
   }
 
   .about-burst span {
