@@ -764,7 +764,9 @@ a {
 
 /* Process */
 #process {
-  background: #0b0b10;
+  background:
+    linear-gradient(rgba(11, 11, 16, 0.18), rgba(11, 11, 16, 0.18)),
+    url("assets/how-we-work-bg.png") center bottom / cover no-repeat;
   color: #fdfdff;
 }
 
@@ -1009,6 +1011,126 @@ a {
   color: #0b0b10;
 }
 
+/* FAQ */
+.faq-section {
+  background: #fdfdff;
+}
+
+.faq-home-preview .faq-list .faq-item:nth-child(n+7),
+.faq-home-preview .faq-offers {
+  display: none;
+}
+
+.faq-preview-action {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.faq-list {
+  display: grid;
+  gap: 14px;
+}
+
+.faq-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  align-items: start;
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 16, 0.1);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 24px rgba(11, 11, 16, 0.04);
+}
+
+.faq-number {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f3f4f8;
+  color: #333543;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.faq-item h3 {
+  color: #0b0b10;
+  font-size: 1.08rem;
+  margin: 2px 0 8px;
+}
+
+.faq-item p {
+  color: #424552;
+  font-size: 0.94rem;
+}
+
+.faq-item p a {
+  color: #0b0b10;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy-content {
+  max-width: 900px;
+}
+
+.policy-intro {
+  color: #424552;
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+}
+
+.policy-section {
+  border-bottom: 1px solid rgba(11, 11, 16, 0.1);
+  padding: 24px 0;
+}
+
+.policy-section h2 {
+  color: #0b0b10;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.policy-section p,
+.policy-section li {
+  color: #424552;
+  font-size: 0.95rem;
+}
+
+.policy-section p + p {
+  margin-top: 10px;
+}
+
+.policy-section ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+
+.policy-section a {
+  color: #0b0b10;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-offers {
+  margin-top: 72px;
+}
+
+.faq-offers-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.faq-offers-heading h2 {
+  color: #0b0b10;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
 /* Contact */
 .contact-grid {
   display: grid;
@@ -1235,6 +1357,21 @@ a {
 }
 
 @media (max-width: 680px) {
+  .faq-item {
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .faq-number {
+    width: 42px;
+    height: 42px;
+  }
+
+  .faq-offers {
+    margin-top: 48px;
+  }
+
   .special-package-grid .package-card {
     min-height: 0;
   }
