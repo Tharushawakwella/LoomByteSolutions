@@ -1097,6 +1097,18 @@ a {
 }
 
 @media (max-width: 680px) {
+  .commercial-ad-section {
+    padding: 10px 8px;
+  }
+
+  .commercial-ad-viewport {
+    aspect-ratio: 3.2 / 1;
+  }
+
+  .commercial-ad-slide img {
+    object-position: center;
+  }
+
   .about-burst span {
     height: 24px;
     width: 3px;
