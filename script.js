@@ -100,6 +100,59 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 
+// Promotional banner carousel
+const commercialCarousel = document.querySelector('[data-commercial-carousel]');
+
+if (commercialCarousel) {
+  const slides = Array.from(commercialCarousel.querySelectorAll('.commercial-ad-slide'));
+
+  if (slides.length > 1) {
+    let activeIndex = slides.findIndex((slide) => slide.classList.contains('active'));
+    let autoplayTimer;
+
+    if (activeIndex < 0) activeIndex = 0;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeIndex;
+        slide.classList.toggle('active', isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+        slide.inert = !isActive;
+      });
+    }
+
+    function stopAutoplay() {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = undefined;
+    }
+
+    function updateAutoplay() {
+      const shouldPause = document.hidden ||
+        commercialCarousel.matches(':hover') ||
+        commercialCarousel.contains(document.activeElement);
+      if (shouldPause) {
+        stopAutoplay();
+      } else if (!autoplayTimer) {
+        autoplayTimer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+      }
+    }
+
+    showSlide(activeIndex);
+    updateAutoplay();
+
+    commercialCarousel.addEventListener('pointerenter', stopAutoplay);
+    commercialCarousel.addEventListener('pointerleave', updateAutoplay);
+    commercialCarousel.addEventListener('focusin', stopAutoplay);
+    commercialCarousel.addEventListener('focusout', (event) => {
+      if (!event.relatedTarget || !commercialCarousel.contains(event.relatedTarget)) {
+        window.setTimeout(updateAutoplay, 0);
+      }
+    });
+    document.addEventListener('visibilitychange', updateAutoplay);
+  }
+}
+
 // Contact form submission to tharushawakwella@loombytesolutions.com via FormSubmit
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
