@@ -1,35 +1,49 @@
-// Dynamic flowing wave background echoing the LoomByte Solutions banner
+document.documentElement.classList.add('js');
+
+// Animate the ambient wave only while the hero is visible and motion is allowed.
 (function initWaveCanvas() {
   const canvas = document.getElementById('waveCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let width, height, time = 0;
+  const hero = document.getElementById('home');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!canvas || !hero) return;
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    console.error('Background wave canvas could not be initialized.');
+    return;
   }
 
-  window.addEventListener('resize', resize);
-  resize();
+  let width = 0;
+  let height = 0;
+  let time = 0;
+  let animationFrame = 0;
+  let heroVisible = false;
+
+  function resize() {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
 
   function draw() {
+    animationFrame = 0;
+    if (document.hidden || !heroVisible || reducedMotion.matches) return;
+
     ctx.clearRect(0, 0, width, height);
-    const lines = 12;
-
-    for (let i = 0; i < lines; i++) {
+    for (let i = 0; i < 12; i++) {
       ctx.beginPath();
-      const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, 'rgba(253, 253, 255, 0.14)');
-      grad.addColorStop(0.5, 'rgba(138, 142, 160, 0.12)');
-      grad.addColorStop(1, 'rgba(51, 53, 67, 0.25)');
-
-      ctx.strokeStyle = grad;
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, 'rgba(253, 253, 255, 0.14)');
+      gradient.addColorStop(0.5, 'rgba(138, 142, 160, 0.12)');
+      gradient.addColorStop(1, 'rgba(51, 53, 67, 0.25)');
+      ctx.strokeStyle = gradient;
       ctx.lineWidth = 1.2;
 
       for (let x = 0; x <= width; x += 24) {
-        const y =
-          height * 0.5 +
+        const y = height * 0.5 +
           Math.sin(x * 0.0025 + time + i * 0.22) * (90 + i * 8) +
           Math.cos(x * 0.0012 - time * 0.6) * 40;
         if (x === 0) ctx.moveTo(x, y);
@@ -39,87 +53,11 @@
     }
 
     time += 0.008;
-    requestAnimationFrame(draw);
-  }
-
-  draw();
-})();
-
-// Gentle snowfall overlay, disabled for reduced-motion preferences.
-(function initSnowfall() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.id = 'snowfallCanvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    canvas.remove();
-    console.error('Snowfall canvas could not be initialized.');
-    return;
-  }
-
-  let width = 0;
-  let height = 0;
-  let animationFrame = 0;
-  let snowflakes = [];
-
-  function resize() {
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-
-    const isDesktop = width > 680;
-    const count = isDesktop
-      ? Math.min(220, Math.max(150, Math.round(width / 7)))
-      : Math.min(150, Math.max(60, Math.round(width / 9)));
-    snowflakes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: 1.3 + Math.random() * 2.2,
-      speed: (isDesktop ? 1.1 : 0.8) + Math.random() * (isDesktop ? 1.8 : 1.5),
-      drift: (Math.random() - 0.5) * 0.7,
-      phase: Math.random() * Math.PI * 2,
-      opacity: 0.45 + Math.random() * 0.45,
-    }));
-  }
-
-  function draw() {
-    animationFrame = 0;
-    if (document.hidden) return;
-
-    ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = '#fdfdff';
-
-    snowflakes.forEach((flake) => {
-      flake.y += flake.speed;
-      flake.x += flake.drift + Math.sin(flake.y * 0.012 + flake.phase) * 0.35;
-
-      if (flake.y > height + flake.radius) {
-        flake.y = -flake.radius;
-        flake.x = Math.random() * width;
-      }
-      if (flake.x < -flake.radius) flake.x = width + flake.radius;
-      else if (flake.x > width + flake.radius) flake.x = -flake.radius;
-
-      ctx.globalAlpha = flake.opacity;
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    ctx.globalAlpha = 1;
     animationFrame = window.requestAnimationFrame(draw);
   }
 
   function updateAnimation() {
-    if (document.hidden) {
+    if (document.hidden || !heroVisible || reducedMotion.matches) {
       window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
     } else if (!animationFrame) {
@@ -127,10 +65,17 @@
     }
   }
 
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    updateAnimation();
+  });
+
+  heroObserver.observe(hero);
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', updateAnimation);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateAnimation);
+  else reducedMotion.addListener(updateAnimation);
   resize();
-  updateAnimation();
 })();
 
 // Mobile navigation toggle
@@ -138,16 +83,31 @@ const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
 if (hamburger && navLinks) {
+  hamburger.setAttribute('aria-controls', navLinks.id);
+
+  function closeNavigation() {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation menu');
+    document.body.classList.remove('nav-open');
+  }
+
   hamburger.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
     hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    document.body.classList.toggle('nav-open', isOpen);
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeNavigation);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeNavigation();
+      hamburger.focus();
+    }
   });
 }
 
@@ -159,10 +119,10 @@ filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     filterButtons.forEach((b) => {
       b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
+      b.setAttribute('aria-pressed', 'false');
     });
     btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
+    btn.setAttribute('aria-pressed', 'true');
 
     const filter = btn.dataset.filter;
     projectCards.forEach((card) => {
@@ -193,10 +153,20 @@ const commercialCarousel = document.querySelector('[data-commercial-carousel]');
 
 if (commercialCarousel) {
   const slides = Array.from(commercialCarousel.querySelectorAll('.commercial-ad-slide'));
+  const indicators = Array.from(commercialCarousel.querySelectorAll('[data-carousel-go]'));
+  const previousButton = commercialCarousel.querySelector('[data-carousel-prev]');
+  const nextButton = commercialCarousel.querySelector('[data-carousel-next]');
+  const toggleButton = commercialCarousel.querySelector('[data-carousel-toggle]');
+  const viewport = commercialCarousel.querySelector('.commercial-ad-viewport');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (slides.length > 1) {
     let activeIndex = slides.findIndex((slide) => slide.classList.contains('active'));
     let autoplayTimer;
+    let userPaused = false;
+    let carouselVisible = false;
+    let pointerStartX = null;
+    let ignoreNextSlideClick = false;
 
     if (activeIndex < 0) activeIndex = 0;
 
@@ -208,6 +178,11 @@ if (commercialCarousel) {
         slide.setAttribute('aria-hidden', String(!isActive));
         slide.inert = !isActive;
       });
+      indicators.forEach((indicator, indicatorIndex) => {
+        const isActive = indicatorIndex === activeIndex;
+        indicator.classList.toggle('active', isActive);
+        indicator.setAttribute('aria-current', String(isActive));
+      });
     }
 
     function stopAutoplay() {
@@ -216,7 +191,10 @@ if (commercialCarousel) {
     }
 
     function updateAutoplay() {
-      const shouldPause = document.hidden ||
+      const shouldPause = userPaused ||
+        reducedMotion.matches ||
+        !carouselVisible ||
+        document.hidden ||
         commercialCarousel.matches(':hover') ||
         commercialCarousel.contains(document.activeElement);
       if (shouldPause) {
@@ -228,17 +206,81 @@ if (commercialCarousel) {
 
     showSlide(activeIndex);
     updateAutoplay();
+    const carouselObserver = new IntersectionObserver(([entry]) => {
+      carouselVisible = entry.isIntersecting;
+      updateAutoplay();
+    });
+    carouselObserver.observe(commercialCarousel);
 
-    commercialCarousel.addEventListener('pointerenter', stopAutoplay);
+    previousButton?.addEventListener('click', () => {
+      showSlide(activeIndex - 1);
+      updateAutoplay();
+    });
+    nextButton?.addEventListener('click', () => {
+      showSlide(activeIndex + 1);
+      updateAutoplay();
+    });
+    indicators.forEach((indicator) => {
+      indicator.addEventListener('click', () => {
+        showSlide(Number(indicator.dataset.carouselGo));
+        updateAutoplay();
+      });
+    });
+    toggleButton?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggleButton.textContent = userPaused ? 'Play' : 'Pause';
+      toggleButton.setAttribute('aria-label', userPaused ? 'Play offer rotation' : 'Pause offer rotation');
+      toggleButton.setAttribute('aria-pressed', String(userPaused));
+      updateAutoplay();
+    });
+
+    commercialCarousel.addEventListener('pointerenter', updateAutoplay);
     commercialCarousel.addEventListener('pointerleave', updateAutoplay);
-    commercialCarousel.addEventListener('focusin', stopAutoplay);
+    commercialCarousel.addEventListener('focusin', updateAutoplay);
     commercialCarousel.addEventListener('focusout', (event) => {
       if (!event.relatedTarget || !commercialCarousel.contains(event.relatedTarget)) {
         window.setTimeout(updateAutoplay, 0);
       }
     });
     document.addEventListener('visibilitychange', updateAutoplay);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateAutoplay);
+    else reducedMotion.addListener(updateAutoplay);
+
+    viewport?.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') pointerStartX = event.clientX;
+    });
+    viewport?.addEventListener('pointerup', (event) => {
+      if (pointerStartX === null) return;
+      const distance = event.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(distance) < 48) return;
+      ignoreNextSlideClick = true;
+      showSlide(activeIndex + (distance < 0 ? 1 : -1));
+      updateAutoplay();
+      window.setTimeout(() => {
+        ignoreNextSlideClick = false;
+      }, 0);
+    });
+    viewport?.addEventListener('pointercancel', () => {
+      pointerStartX = null;
+    });
+    viewport?.addEventListener('click', (event) => {
+      if (ignoreNextSlideClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        ignoreNextSlideClick = false;
+      }
+    }, true);
   }
+}
+
+const whatsappFloat = document.querySelector('.whatsapp-float');
+const contactSection = document.getElementById('contact');
+if (whatsappFloat && contactSection) {
+  const contactObserver = new IntersectionObserver(([entry]) => {
+    whatsappFloat.classList.toggle('is-hidden', entry.isIntersecting);
+  }, { threshold: 0.1 });
+  contactObserver.observe(contactSection);
 }
 
 // Contact form submission to tharushawakwella@loombytesolutions.com via FormSubmit
@@ -246,22 +288,61 @@ const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
 if (contactForm && formStatus) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = contactForm.name.value.trim();
-    const email = contactForm.email.value.trim();
-    const service = contactForm.service.value;
-    const message = contactForm.message.value.trim();
+  const formFields = ['name', 'email', 'service', 'message']
+    .map((fieldName) => contactForm.querySelector(`[name="${fieldName}"]`))
+    .filter(Boolean);
 
-    if (!name || !email || !message) {
-      formStatus.textContent = 'Please fill in all required fields.';
+  function clearFieldError(field) {
+    field.removeAttribute('aria-invalid');
+    const error = document.getElementById(`${field.id}Error`);
+    if (error) error.textContent = '';
+  }
+
+  function validateField(field) {
+    clearFieldError(field);
+    let message = '';
+    if (field.validity.valueMissing || !field.value.trim()) {
+      message = 'Please complete this field.';
+    } else if (field.type === 'email' && (field.validity.typeMismatch || !field.checkValidity())) {
+      message = 'Enter a valid email address.';
+    }
+
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      const error = document.getElementById(`${field.id}Error`);
+      if (error) error.textContent = message;
+    }
+    return !message;
+  }
+
+  formFields.forEach((field) => {
+    field.addEventListener('input', () => clearFieldError(field));
+    field.addEventListener('change', () => clearFieldError(field));
+  });
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const invalidFields = formFields.filter((field) => !validateField(field));
+    if (!contactForm.checkValidity() || invalidFields.length) {
+      formStatus.textContent = 'Please correct the highlighted fields before sending your request.';
       formStatus.className = 'form-status error';
+      (invalidFields[0] || formFields.find((field) => !field.checkValidity()))?.focus();
       return;
     }
 
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-    formStatus.textContent = 'Sending message...';
+    const name = contactForm.querySelector('[name="name"]').value.trim();
+    const email = contactForm.querySelector('[name="email"]').value.trim();
+    const phone = contactForm.querySelector('[name="phone"]').value.trim();
+    const service = contactForm.querySelector('[name="service"]').value;
+    const message = contactForm.querySelector('[name="message"]').value.trim();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton ? submitButton.textContent : '';
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending request...';
+    }
+    formStatus.textContent = 'Sending your request...';
     formStatus.className = 'form-status';
 
     try {
@@ -274,6 +355,7 @@ if (contactForm && formStatus) {
         body: JSON.stringify({
           name,
           email,
+          phone,
           _replyto: email,
           _url: 'https://loombytesolutions.com/',
           service,
@@ -284,19 +366,22 @@ if (contactForm && formStatus) {
 
       const result = await response.json();
       if (!response.ok || (result.success !== true && result.success !== 'true')) {
-        throw new Error(result.message || `Form service returned HTTP ${response.status}.`);
+        throw new Error('Form service rejected the request.');
       }
 
-      formStatus.textContent = `Thanks ${name}! Your message has been sent.`;
+      formStatus.textContent = `Thank you, ${name}. Your request has been submitted.`;
       formStatus.className = 'form-status success';
       contactForm.reset();
+      formFields.forEach(clearFieldError);
     } catch (error) {
       console.error('Contact form submission failed:', error);
-      const reason = error instanceof Error ? ` ${error.message}` : '';
-      formStatus.textContent = `Could not send message.${reason} Please try again or message us on WhatsApp.`;
       formStatus.className = 'form-status error';
+      formStatus.innerHTML = 'We could not submit your request. Your entries are still here. Please try again or contact us on <a href="https://wa.me/94712065240" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
     }
   });
 }
