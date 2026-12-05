@@ -642,12 +642,36 @@ a {
   background: #ffffff;
   border: 1px solid rgba(11, 11, 16, 0.12);
   border-radius: var(--radius);
-  min-height: 230px;
+  min-height: 390px;
   padding: 24px;
+  position: relative;
   box-shadow: 0 8px 24px rgba(11, 11, 16, 0.04);
   display: flex;
   flex-direction: column;
   transition: var(--transition);
+}
+
+.package-summary-badge {
+  height: auto;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 125px;
+  z-index: 2;
+}
+
+.package-summary-badge-startup {
+  width: 118px;
+}
+
+.package-summary-badge-premium {
+  width: 90px;
+}
+
+.package-summary-card-top {
+  min-height: 86px;
+  padding-right: 118px;
 }
 
 .package-summary-card:hover {
@@ -667,7 +691,7 @@ a {
 
 .package-summary-card h3 {
   color: #0b0b10;
-  font-size: 1.16rem;
+  font-size: 1.32rem;
   margin-bottom: 8px;
 }
 
@@ -677,10 +701,60 @@ a {
   margin-bottom: 18px;
 }
 
-.package-summary-card strong {
+.package-summary-card .package-summary-price {
+  color: #0b0b10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 4px 0 14px;
+}
+
+.package-summary-card .package-summary-price del {
+  color: #777b89;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: 2px;
+}
+
+.package-summary-card .package-summary-price strong {
   color: #a51f32;
-  font-size: 1rem;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.package-summary-card .package-summary-price span {
+  color: #17613f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+
+.package-summary-link {
+  align-items: center;
+  background: #f3f4f8;
+  border: 1px solid rgba(11, 11, 16, 0.12);
+  border-radius: 10px;
+  color: #0b0b10;
+  display: flex;
+  font-size: 0.95rem;
+  font-weight: 700;
+  justify-content: center;
   margin-top: auto;
+  min-height: 46px;
+  padding: 10px 14px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.package-summary-card:hover .package-summary-link {
+  background: #0b0b10;
+  border-color: #0b0b10;
+  color: #fdfdff;
 }
 
 .package-summary-action {
@@ -1194,6 +1268,19 @@ a {
     min-height: 0;
   }
 
+  .package-summary-badge {
+    width: 112px;
+  }
+
+  .package-summary-badge-premium {
+    width: 82px;
+  }
+
+  .package-summary-card-top {
+    min-height: 76px;
+    padding-right: 100px;
+  }
+
   .about-burst span {
     height: 24px;
     width: 3px;
@@ -1384,8 +1471,14 @@ a {
   display: flex;
   flex-direction: column;
   padding: 26px;
+  min-height: 520px;
   position: relative;
   transition: var(--transition);
+}
+
+.special-package-grid .package-card,
+.custom-system-grid .package-card {
+  min-height: 430px;
 }
 
 .package-offer-badge {
@@ -1757,6 +1850,12 @@ a {
 }
 
 @media (max-width: 680px) {
+  .package-card,
+  .special-package-grid .package-card,
+  .custom-system-grid .package-card {
+    min-height: 0;
+  }
+
   .package-premium-badge {
     top: 6px;
     right: 6px;
