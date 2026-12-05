@@ -1223,6 +1223,27 @@ a {
   justify-content: center;
 }
 
+.christmas-package-offer {
+  max-width: 430px;
+  margin: 0 auto 12px;
+}
+
+.christmas-package-offer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 14px 34px rgba(11, 11, 16, 0.14);
+}
+
+.christmas-package-note {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
 .package-card,
 .included-card,
 .package-detail-panel {
@@ -1278,6 +1299,32 @@ a {
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0;
+}
+
+.package-price-sale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.package-price-sale .price-original {
+  color: #777b89;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.package-price-sale strong {
+  color: #a51f32;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.package-price-sale .price-offer {
+  color: #17613f;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .package-card > p:not(.package-price) {
