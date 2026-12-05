@@ -1163,6 +1163,11 @@ a {
   gap: 22px;
 }
 
+.special-package-grid {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
 .package-card,
 .included-card,
 .package-detail-panel {
