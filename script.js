@@ -1,10 +1,9 @@
 document.documentElement.classList.add('js');
 
-// Animate the ambient wave only while the hero is visible and motion is allowed.
+// Animate the ambient wave while the hero is visible and pause when the tab is hidden.
 (function initWaveCanvas() {
   const canvas = document.getElementById('waveCanvas');
   const hero = document.getElementById('home');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!canvas || !hero) return;
 
   const ctx = canvas.getContext('2d');
@@ -30,7 +29,7 @@ document.documentElement.classList.add('js');
 
   function draw() {
     animationFrame = 0;
-    if (document.hidden || !heroVisible || reducedMotion.matches) return;
+    if (document.hidden || !heroVisible) return;
 
     ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < 12; i++) {
@@ -57,7 +56,7 @@ document.documentElement.classList.add('js');
   }
 
   function updateAnimation() {
-    if (document.hidden || !heroVisible || reducedMotion.matches) {
+    if (document.hidden || !heroVisible) {
       window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
     } else if (!animationFrame) {
@@ -73,8 +72,6 @@ document.documentElement.classList.add('js');
   heroObserver.observe(hero);
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', updateAnimation);
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateAnimation);
-  else reducedMotion.addListener(updateAnimation);
   resize();
 })();
 
@@ -158,13 +155,11 @@ if (commercialCarousel) {
   const nextButton = commercialCarousel.querySelector('[data-carousel-next]');
   const toggleButton = commercialCarousel.querySelector('[data-carousel-toggle]');
   const viewport = commercialCarousel.querySelector('.commercial-ad-viewport');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (slides.length > 1) {
     let activeIndex = slides.findIndex((slide) => slide.classList.contains('active'));
     let autoplayTimer;
     let userPaused = false;
-    let carouselVisible = false;
     let pointerStartX = null;
     let ignoreNextSlideClick = false;
 
@@ -192,8 +187,6 @@ if (commercialCarousel) {
 
     function updateAutoplay() {
       const shouldPause = userPaused ||
-        reducedMotion.matches ||
-        !carouselVisible ||
         document.hidden ||
         commercialCarousel.matches(':hover') ||
         commercialCarousel.contains(document.activeElement);
@@ -206,11 +199,6 @@ if (commercialCarousel) {
 
     showSlide(activeIndex);
     updateAutoplay();
-    const carouselObserver = new IntersectionObserver(([entry]) => {
-      carouselVisible = entry.isIntersecting;
-      updateAutoplay();
-    });
-    carouselObserver.observe(commercialCarousel);
 
     previousButton?.addEventListener('click', () => {
       showSlide(activeIndex - 1);
@@ -243,8 +231,6 @@ if (commercialCarousel) {
       }
     });
     document.addEventListener('visibilitychange', updateAutoplay);
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateAutoplay);
-    else reducedMotion.addListener(updateAutoplay);
 
     viewport?.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'touch') pointerStartX = event.clientX;
