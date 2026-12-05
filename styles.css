@@ -1243,7 +1243,7 @@ a {
 }
 
 .special-package-grid {
-  grid-template-columns: minmax(0, 420px);
+  grid-template-columns: repeat(2, minmax(0, 420px));
   justify-content: center;
 }
 
