@@ -47,7 +47,8 @@
 
 // Gentle snowfall overlay, disabled for reduced-motion preferences.
 (function initSnowfall() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
 
   const canvas = document.createElement('canvas');
   canvas.id = 'snowfallCanvas';
@@ -74,12 +75,15 @@
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
-    const count = Math.min(150, Math.max(60, Math.round(width / 9)));
+    const isDesktop = width > 680;
+    const count = isDesktop
+      ? Math.min(220, Math.max(150, Math.round(width / 7)))
+      : Math.min(150, Math.max(60, Math.round(width / 9)));
     snowflakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       radius: 1.3 + Math.random() * 2.2,
-      speed: 0.8 + Math.random() * 1.5,
+      speed: (isDesktop ? 1.1 : 0.8) + Math.random() * (isDesktop ? 1.8 : 1.5),
       drift: (Math.random() - 0.5) * 0.7,
       phase: Math.random() * Math.PI * 2,
       opacity: 0.45 + Math.random() * 0.45,
