@@ -100,6 +100,126 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 
+// Special-offer post carousel
+const servicePostCarousel = document.querySelector('[data-service-post-carousel]');
+
+if (servicePostCarousel) {
+  const track = servicePostCarousel.querySelector('.service-posts-track');
+  const viewport = servicePostCarousel.querySelector('.service-posts-viewport');
+  const previousButton = servicePostCarousel.querySelector('[data-carousel-previous]');
+  const nextButton = servicePostCarousel.querySelector('[data-carousel-next]');
+  const toggleButton = servicePostCarousel.querySelector('[data-carousel-toggle]');
+  const indicators = Array.from(servicePostCarousel.querySelectorAll('[data-carousel-indicator]'));
+  const slides = track ? Array.from(track.querySelectorAll('.service-post-slide')) : [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (track && viewport && previousButton && nextButton && toggleButton && slides.length > 1) {
+    const lastClone = slides[slides.length - 1].cloneNode(true);
+    const firstClone = slides[0].cloneNode(true);
+    [lastClone, firstClone].forEach((clone) => {
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+    });
+    track.insertBefore(lastClone, slides[0]);
+    track.appendChild(firstClone);
+
+    let activeIndex = 1;
+    let autoplayTimer;
+    let userPaused = reducedMotion;
+
+    function updateCarousel() {
+      Array.from(track.children).forEach((slide, index) => {
+        const isActive = index === activeIndex;
+        slide.setAttribute('aria-hidden', String(!isActive));
+        slide.inert = !isActive;
+      });
+
+      const indicatorIndex = (activeIndex - 1 + slides.length) % slides.length;
+      indicators.forEach((indicator, index) => {
+        const isActive = index === indicatorIndex;
+        indicator.classList.toggle('active', isActive);
+        indicator.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    function moveTo(index) {
+      if (index < 0) index = slides.length;
+      else if (index > slides.length + 1) index = 1;
+      activeIndex = index;
+      track.style.transform = `translateX(-${activeIndex * viewport.clientWidth}px)`;
+      updateCarousel();
+    }
+
+    function repositionWithoutAnimation() {
+      track.style.transition = 'none';
+      track.style.transform = `translateX(-${activeIndex * viewport.clientWidth}px)`;
+      track.getBoundingClientRect();
+      track.style.transition = '';
+    }
+
+    function stopAutoplay() {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = undefined;
+    }
+
+    function startAutoplay() {
+      if (reducedMotion || userPaused || autoplayTimer || document.hidden) return;
+      autoplayTimer = window.setInterval(() => moveTo(activeIndex + 1), 5000);
+    }
+
+    function updateAutoplay() {
+      const shouldPause = userPaused || document.hidden ||
+        servicePostCarousel.matches(':hover') ||
+        servicePostCarousel.contains(document.activeElement);
+      if (shouldPause) stopAutoplay();
+      else startAutoplay();
+    }
+
+    moveTo(activeIndex);
+    toggleButton.hidden = reducedMotion;
+    updateAutoplay();
+
+    previousButton.addEventListener('click', () => moveTo(activeIndex - 1));
+    nextButton.addEventListener('click', () => moveTo(activeIndex + 1));
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => moveTo(index + 1));
+    });
+
+    toggleButton.textContent = userPaused ? 'Play' : 'Pause';
+    toggleButton.setAttribute('aria-label', userPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation');
+    toggleButton.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggleButton.textContent = userPaused ? 'Play' : 'Pause';
+      toggleButton.setAttribute('aria-label', userPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation');
+      updateAutoplay();
+    });
+
+    track.addEventListener('transitionend', (event) => {
+      if (event.target !== track || event.propertyName !== 'transform') return;
+
+      if (activeIndex <= 0 || activeIndex >= slides.length + 1) {
+        activeIndex = activeIndex <= 0 ? slides.length : 1;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(-${activeIndex * viewport.clientWidth}px)`;
+        updateCarousel();
+        track.getBoundingClientRect();
+        track.style.transition = '';
+      }
+    });
+
+    window.addEventListener('resize', repositionWithoutAnimation);
+    servicePostCarousel.addEventListener('pointerenter', stopAutoplay);
+    servicePostCarousel.addEventListener('pointerleave', updateAutoplay);
+    servicePostCarousel.addEventListener('focusin', stopAutoplay);
+    servicePostCarousel.addEventListener('focusout', (event) => {
+      if (!event.relatedTarget || !servicePostCarousel.contains(event.relatedTarget)) {
+        window.setTimeout(updateAutoplay, 0);
+      }
+    });
+    document.addEventListener('visibilitychange', updateAutoplay);
+  }
+}
+
 // Contact form submission to tharushawakwella@loombytesolutions.com via FormSubmit
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
