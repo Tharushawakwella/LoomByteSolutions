@@ -269,8 +269,7 @@ a {
 }
 
 .commercial-ad-section {
-  padding: 24px;
-  background: #0b0b10;
+  padding: 16px 24px;
 }
 
 .commercial-ad-carousel {
@@ -282,8 +281,7 @@ a {
   position: relative;
   width: 100%;
   overflow: hidden;
-  aspect-ratio: 984 / 190;
-  background: #0b0b10;
+  aspect-ratio: 9.1 / 1;
 }
 
 .commercial-ad-slide {
@@ -519,6 +517,10 @@ a {
   color: #0b0b10;
   border-top: 1px solid rgba(11, 11, 16, 0.06);
   border-bottom: 1px solid rgba(11, 11, 16, 0.06);
+}
+
+#services {
+  padding-top: 48px;
 }
 
 .section-header h2,
