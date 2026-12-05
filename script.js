@@ -74,15 +74,15 @@
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
-    const count = Math.min(90, Math.max(32, Math.round(width / 16)));
+    const count = Math.min(150, Math.max(60, Math.round(width / 9)));
     snowflakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: 1 + Math.random() * 1.8,
-      speed: 0.45 + Math.random(),
-      drift: (Math.random() - 0.5) * 0.5,
+      radius: 1.3 + Math.random() * 2.2,
+      speed: 0.8 + Math.random() * 1.5,
+      drift: (Math.random() - 0.5) * 0.7,
       phase: Math.random() * Math.PI * 2,
-      opacity: 0.35 + Math.random() * 0.4,
+      opacity: 0.45 + Math.random() * 0.45,
     }));
   }
 
@@ -95,7 +95,7 @@
 
     snowflakes.forEach((flake) => {
       flake.y += flake.speed;
-      flake.x += flake.drift + Math.sin(flake.y * 0.012 + flake.phase) * 0.25;
+      flake.x += flake.drift + Math.sin(flake.y * 0.012 + flake.phase) * 0.35;
 
       if (flake.y > height + flake.radius) {
         flake.y = -flake.radius;
