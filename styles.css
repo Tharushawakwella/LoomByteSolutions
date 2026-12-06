@@ -2513,6 +2513,20 @@ main section {
     scrollbar-width: none;
   }
 
+  .packages-grid,
+  .special-package-grid,
+  .custom-system-grid {
+    grid-auto-columns: minmax(260px, 82%);
+  }
+
+  .package-card {
+    padding: 20px;
+  }
+
+  .package-price {
+    font-size: 1.5rem;
+  }
+
   .services-grid::-webkit-scrollbar,
   .package-summary-grid::-webkit-scrollbar,
   .process-grid::-webkit-scrollbar,
