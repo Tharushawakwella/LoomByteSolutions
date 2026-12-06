@@ -86,7 +86,6 @@ document.documentElement.classList.add('js');
     return;
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const flakes = [];
   let width = 0;
   let height = 0;
@@ -118,7 +117,6 @@ document.documentElement.classList.add('js');
 
   function draw() {
     animationFrame = 0;
-    if (document.hidden || reducedMotion.matches) return;
 
     ctx.clearRect(0, 0, width, height);
     flakes.forEach((flake) => {
@@ -145,19 +143,13 @@ document.documentElement.classList.add('js');
   }
 
   function updateAnimation() {
-    if (document.hidden || reducedMotion.matches) {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
-      ctx.clearRect(0, 0, width, height);
-    } else if (!animationFrame) {
+    if (!animationFrame) {
       animationFrame = window.requestAnimationFrame(draw);
     }
   }
 
   resize();
   window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', updateAnimation);
-  reducedMotion.addEventListener('change', updateAnimation);
   updateAnimation();
 })();
 
