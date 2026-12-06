@@ -950,11 +950,11 @@ main section {
 .portfolio-grid::before {
   content: '';
   position: absolute;
-  inset: -40px -60px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='satin' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b0b10'/%3E%3Cstop offset='28%25' stop-color='%23232532'/%3E%3Cstop offset='50%25' stop-color='%234b4f66'/%3E%3Cstop offset='72%25' stop-color='%23171822'/%3E%3Cstop offset='100%25' stop-color='%230b0b10'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-60,30 C260,80 540,220 960,310 C1220,365 1240,470 960,500 C620,535 160,465 20,565 C-90,645 140,740 540,790 C840,828 1060,860 1160,940' fill='none' stroke='url(%23satin)' stroke-width='58' stroke-linecap='round'/%3E%3C/svg%3E");
+  inset: -44px -68px;
+  background-image: url("assets/portfolio-ribbon-bg.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 18px 28px rgba(11, 11, 16, 0.28));
+  background-position: center;
   z-index: 0;
   pointer-events: none;
   animation: ribbonFloat 7s ease-in-out infinite;
@@ -1012,25 +1012,14 @@ main section {
 
 .project-tag {
   position: absolute;
-  top: 14px;
-  right: -8px;
-  background: linear-gradient(135deg, #2a2c38 0%, #0b0b10 60%, #1d1e28 100%);
+  top: 12px;
+  right: -12px;
+  background: url("assets/portfolio-tag-ribbon.png") no-repeat center / 100% 100%;
   color: #fdfdff;
-  padding: 6px 16px 6px 14px;
-  border-radius: 999px 0 0 999px;
-  font-size: 0.78rem;
+  padding: 15px 30px 24px 32px;
+  font-size: 0.85rem;
   font-weight: 600;
-  box-shadow: 0 6px 14px rgba(11, 11, 16, 0.28);
   z-index: 4;
-}
-
-.project-tag::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -6px;
-  border-top: 6px solid #050508;
-  border-right: 8px solid transparent;
 }
   border-radius: 999px;
   font-size: 0.78rem;
@@ -2428,6 +2417,13 @@ main section {
   .price-list strong {
     flex-basis: auto;
     text-align: left;
+  }
+
+  .portfolio-grid::before {
+    inset: -24px -16px;
+    background-image: url("assets/portfolio-ribbon-bg.png");
+    background-size: 100% 100%;
+    background-position: center;
   }
 
   /* Horizontal swipeable card rows on mobile */
