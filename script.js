@@ -1,5 +1,13 @@
 document.documentElement.classList.add('js');
 
+(function initPageLoader() {
+  const loader = document.getElementById('pageLoader');
+  if (!loader) return;
+  const hideLoader = () => loader.classList.add('loaded');
+  window.addEventListener('load', () => setTimeout(hideLoader, 250), { once: true });
+  setTimeout(hideLoader, 2000);
+})();
+
 // Animate the ambient wave while the hero is visible and pause when the tab is hidden.
 (function initWaveCanvas() {
   const canvas = document.getElementById('waveCanvas');
