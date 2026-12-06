@@ -8,6 +8,36 @@ document.documentElement.classList.add('js');
   setTimeout(hideLoader, 2000);
 })();
 
+(function initMobilePackageModal() {
+  const modal = document.getElementById('packageDetailModal');
+  const body = document.getElementById('pkgModalBody');
+  const closeBtn = document.getElementById('pkgModalClose');
+  if (!modal || !body || !closeBtn) return;
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.package-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (window.innerWidth > 680) return;
+      if (e.target.closest('a, button')) return;
+      body.innerHTML = card.innerHTML;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+
 // Animate the ambient wave while the hero is visible and pause when the tab is hidden.
 (function initWaveCanvas() {
   const canvas = document.getElementById('waveCanvas');
