@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=71" />
+  <link rel="stylesheet" href="styles.css?v=73" />
 </head>
 <body class="home-page">
   <!-- Navigation -->
@@ -66,7 +66,10 @@
       <div class="commercial-ad-carousel" data-commercial-carousel role="region" aria-roledescription="carousel" aria-label="Current offers">
         <div class="commercial-ad-viewport">
           <a class="commercial-ad-slide active" href="packages.html#safari-package" aria-label="Safari Website Package, LKR 25,000. View included scope and domain and hosting details." aria-hidden="false">
-            <img src="assets/commercial-safari-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1770" height="195" />
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/commercial-safari-mobile.jpg" />
+              <img src="assets/commercial-safari-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1770" height="195" />
+            </picture>
             <span class="commercial-ad-copy">
               <strong>Safari Website Package · LKR 25,000</strong>
               <span>Domain and hosting included. Ask us to confirm the package scope.</span>
@@ -74,7 +77,10 @@
             </span>
           </a>
           <a class="commercial-ad-slide" href="packages.html#pos-erp-offer" aria-label="Free website promotion with eligible POS or ERP projects. Confirm scope and eligibility." aria-hidden="true" inert>
-            <img src="assets/commercial-pos-erp-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1764" height="188" />
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/commercial-pos-erp-mobile.jpg" />
+              <img src="assets/commercial-pos-erp-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1764" height="188" />
+            </picture>
             <span class="commercial-ad-copy">
               <strong>Free website with eligible POS or ERP projects</strong>
               <span>Website scope and eligibility are confirmed in your quotation.</span>
@@ -82,7 +88,10 @@
             </span>
           </a>
           <a class="commercial-ad-slide" href="packages.html#christmas-offer" aria-label="Christmas promotion: 10% discount. Confirm eligible packages and current offer dates." aria-hidden="true" inert>
-            <img src="assets/commercial-christmas-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1766" height="194" />
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/commercial-christmas-mobile.jpg" />
+              <img src="assets/commercial-christmas-banner.webp?v=2" alt="" aria-hidden="true" loading="lazy" width="1766" height="194" />
+            </picture>
             <span class="commercial-ad-copy">
               <strong>Christmas promotion · 10% discount</strong>
               <span>Ask us to confirm eligible packages and current offer dates.</span>
@@ -476,7 +485,6 @@
             <textarea id="message" name="message" rows="4" placeholder="Tell us briefly about what you want to build..." aria-describedby="messageError" required></textarea>
             <span class="form-error" id="messageError"></span>
           </div>
-          <p class="privacy-notice">Please do not include sensitive information. This form is submitted through FormSubmit to our contact email. We do not yet have a separate Privacy Policy page; see our <a href="service-policy.html">Service Policy</a> for service terms.</p>
           <button type="submit" class="btn btn-primary btn-full">Request a Free Quote</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>

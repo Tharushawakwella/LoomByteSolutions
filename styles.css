@@ -34,8 +34,16 @@
   padding: 0;
 }
 
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -132,6 +140,8 @@ main section {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 13px 26px;
   border-radius: 10px;
   font-weight: 600;
@@ -238,11 +248,15 @@ main section {
 .hamburger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 6px;
+  padding: 10px;
 }
 
 .hamburger:focus-visible {
@@ -876,6 +890,8 @@ main section {
   color: #333543;
   border: 1px solid rgba(11, 11, 16, 0.12);
   padding: 8px 18px;
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -1480,6 +1496,74 @@ main section {
 }
 
 @media (max-width: 680px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .section {
+    padding-bottom: 64px;
+    padding-top: 64px;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-header h2,
+  .packages-hero h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-minimal {
+    min-height: calc(100svh - 76px);
+    padding: 40px 0 52px;
+  }
+
+  .hero-minimal-inner {
+    min-height: 340px;
+  }
+
+  .hero-index {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 30px;
+  }
+
+  .hero-minimal-title {
+    font-size: clamp(2.5rem, 13vw, 4.25rem);
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-minimal-sub {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    margin-bottom: 32px;
+  }
+
+  .hero-minimal-actions {
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    width: 100%;
+  }
+
+  .hero-minimal-actions .btn {
+    max-width: 320px;
+    width: 100%;
+  }
+
+  .hero-micro-footer {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    overflow-wrap: anywhere;
+  }
+
   .faq-item {
     grid-template-columns: 42px 1fr;
     gap: 12px;
@@ -1512,13 +1596,25 @@ main section {
   }
 
   .commercial-ad-viewport {
-    aspect-ratio: 9.1 / 1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .commercial-ad-slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .commercial-ad-slide img {
     display: block;
+    width: 100%;
+    height: 100%;
     opacity: 1;
     object-fit: contain;
+  }
+
+  .commercial-ad-slide {
+    background: transparent;
   }
 
   .package-summary-grid {
@@ -1627,6 +1723,47 @@ main section {
   .process-grid,
   .portfolio-grid {
     grid-template-columns: 1fr;
+  }
+
+  .support-benefits-grid,
+  .promotion-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-card,
+  .project-card,
+  .package-card {
+    padding: 22px;
+    min-width: 0;
+  }
+
+  .special-package-grid .package-card-top {
+    padding-right: 100px;
+  }
+
+  .contact-grid {
+    gap: 28px;
+  }
+
+  .contact-form {
+    padding: 20px;
+    min-width: 0;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .whatsapp-float {
+    bottom: auto;
+    height: 48px;
+    margin: 16px auto;
+    position: static;
+    right: auto;
+    width: 48px;
   }
 }
 
@@ -2115,6 +2252,8 @@ main section {
   .special-package-grid .package-card,
   .custom-system-grid .package-card {
     min-height: 0;
+    min-width: 0;
+    padding: 22px;
   }
 
   .package-premium-badge {
@@ -2135,6 +2274,10 @@ main section {
 
   .package-card .package-card-top {
     padding-right: 132px;
+  }
+
+  .special-package-grid .package-card-top {
+    padding-right: 100px;
   }
 
   .packages-hero {
