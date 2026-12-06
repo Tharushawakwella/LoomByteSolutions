@@ -2314,4 +2314,55 @@ main section {
     flex-basis: auto;
     text-align: left;
   }
+
+  /* Horizontal swipeable card rows on mobile */
+  .services-grid,
+  .package-summary-grid,
+  .process-grid,
+  .portfolio-grid,
+  .support-benefits-grid,
+  .promotion-details-grid,
+  .packages-grid,
+  .special-package-grid,
+  .custom-system-grid,
+  .included-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(270px, 84%);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .services-grid::-webkit-scrollbar,
+  .package-summary-grid::-webkit-scrollbar,
+  .process-grid::-webkit-scrollbar,
+  .portfolio-grid::-webkit-scrollbar,
+  .support-benefits-grid::-webkit-scrollbar,
+  .promotion-details-grid::-webkit-scrollbar,
+  .packages-grid::-webkit-scrollbar,
+  .special-package-grid::-webkit-scrollbar,
+  .custom-system-grid::-webkit-scrollbar,
+  .included-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-grid > *,
+  .package-summary-grid > *,
+  .process-grid > *,
+  .portfolio-grid > *,
+  .support-benefits-grid > *,
+  .promotion-details-grid > *,
+  .packages-grid > *,
+  .special-package-grid > *,
+  .custom-system-grid > *,
+  .included-grid > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
 }
