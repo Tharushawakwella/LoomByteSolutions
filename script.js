@@ -75,6 +75,92 @@ document.documentElement.classList.add('js');
   resize();
 })();
 
+// Keep a subtle snowfall effect visible across every page.
+(function initSnowfallCanvas() {
+  const canvas = document.getElementById('snowfallCanvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    console.error('Snowfall canvas could not be initialized.');
+    return;
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const flakes = [];
+  let width = 0;
+  let height = 0;
+  let time = 0;
+  let animationFrame = 0;
+
+  function resize() {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const flakeCount = Math.min(90, Math.max(28, Math.round(width / 8)));
+    flakes.length = 0;
+    for (let index = 0; index < flakeCount; index += 1) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.8 + 0.8,
+        speed: Math.random() * 0.9 + 0.45,
+        drift: Math.random() * 0.6 - 0.3,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.45 + 0.35,
+      });
+    }
+  }
+
+  function draw() {
+    animationFrame = 0;
+    if (document.hidden || reducedMotion.matches) return;
+
+    ctx.clearRect(0, 0, width, height);
+    flakes.forEach((flake) => {
+      flake.x += flake.drift + Math.sin(time + flake.phase) * 0.25;
+      flake.y += flake.speed;
+
+      if (flake.y > height + flake.radius) {
+        flake.y = -flake.radius;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -flake.radius) flake.x = width + flake.radius;
+      if (flake.x > width + flake.radius) flake.x = -flake.radius;
+
+      ctx.globalAlpha = flake.opacity;
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    time += 0.012;
+    animationFrame = window.requestAnimationFrame(draw);
+  }
+
+  function updateAnimation() {
+    if (document.hidden || reducedMotion.matches) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      ctx.clearRect(0, 0, width, height);
+    } else if (!animationFrame) {
+      animationFrame = window.requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', updateAnimation);
+  reducedMotion.addEventListener('change', updateAnimation);
+  updateAnimation();
+})();
+
 // Mobile navigation toggle
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
