@@ -2525,22 +2525,34 @@ main section {
   }
 
   .package-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 168px;
     padding: 18px;
     cursor: pointer;
     position: relative;
   }
 
-  .package-card .package-features {
+  .package-card .package-features,
+  .package-card .package-desc,
+  .package-card .package-note {
     display: none;
   }
 
   .package-card::after {
     content: 'Tap for full details →';
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(253, 253, 255, 0.08);
+    border: 1px solid rgba(253, 253, 255, 0.14);
+    font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent-muted);
+    color: #fdfdff;
   }
 
   .package-price {
@@ -2634,7 +2646,12 @@ main section {
   margin-bottom: 12px;
 }
 
-.pkg-modal-body .package-features {
+.pkg-modal-body .package-features,
+.pkg-modal-body .package-desc,
+.pkg-modal-body .package-note {
   display: block;
+}
+
+.pkg-modal-body .package-features {
   margin: 16px 0 22px;
 }
