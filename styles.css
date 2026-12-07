@@ -1094,8 +1094,44 @@ main section {
   margin-top: 40px;
 }
 
-.posts-grid {
-  align-items: stretch;
+#posts.posts-section .posts-grid {
+  grid-auto-columns: minmax(420px, 42%);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding-bottom: 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #8a8ea0 transparent;
+  scrollbar-width: thin;
+}
+
+#posts.posts-section .posts-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+#posts.posts-section .posts-grid::-webkit-scrollbar-track {
+  background: rgba(11, 11, 16, 0.08);
+  border-radius: 999px;
+}
+
+#posts.posts-section .posts-grid::-webkit-scrollbar-thumb {
+  background: #8a8ea0;
+  border-radius: 999px;
+}
+
+#posts.posts-section .posts-grid > * {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.posts-scroll-hint {
+  color: #55596a;
+  font-size: 0.82rem;
+  margin-top: 8px;
+  text-align: center;
 }
 
 .portfolio-grid {
@@ -1685,6 +1721,10 @@ main section {
 
   .posts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #posts.posts-section .posts-grid {
+    grid-auto-columns: minmax(320px, 44%);
   }
 
   .process-grid {

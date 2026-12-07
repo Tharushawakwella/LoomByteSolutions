@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=76" />
+  <link rel="stylesheet" href="styles.css?v=77" />
 </head>
 <body class="home-page">
   <div class="page-loader" id="pageLoader" aria-hidden="true">
@@ -266,7 +266,7 @@
           <p>News, offers, and ideas from LoomByte Solutions.</p>
         </div>
 
-        <div class="posts-grid" aria-label="Latest posts">
+        <div class="posts-grid" role="region" aria-label="Latest posts. Scroll horizontally to explore" tabindex="0">
           <article class="post-card reveal">
             <div class="post-card-image">
               <img src="assets/posts/post-01-followers-giveaway.webp" alt="LoomByte Solutions 1,000 followers giveaway: one follower wins a free website" loading="lazy" decoding="async" width="526" height="526" />
@@ -299,11 +299,12 @@
               <span class="post-card-tag">Business Systems</span>
               <h3>Is your business ready to grow online?</h3>
               <p>Explore business websites, online stores, safari booking websites, and custom systems.</p>
-              <a class="post-card-action" href="#services">Explore our services <span aria-hidden="true">↗</span></a>
+              <a class="post-card-action" href="https://wa.me/94712065240?text=Hello%20LoomByte%20Solutions%2C%20I%20would%20like%20to%20explore%20your%20services.%20Please%20share%20more%20information." target="_blank" rel="noopener noreferrer">Explore our services <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
 
+        <p class="posts-scroll-hint">Scroll or swipe sideways to explore the latest posts.</p>
         <div class="posts-more reveal">
           <a class="btn btn-primary" href="posts.html">Explore All Posts</a>
         </div>
