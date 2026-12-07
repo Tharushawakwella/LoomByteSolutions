@@ -2050,6 +2050,14 @@ main section {
     display: none;
   }
 
+  .posts-archive-section .posts-grid {
+    align-items: start;
+  }
+
+  .posts-archive-section .post-card-content {
+    display: none;
+  }
+
   #posts.posts-section .posts-grid::-webkit-scrollbar {
     display: none;
   }
